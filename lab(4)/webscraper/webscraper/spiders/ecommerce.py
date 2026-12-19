@@ -1,8 +1,6 @@
 import re
-
 import scrapy
 from scrapy_playwright.page import PageMethod
-
 
 class EcommerceSpider(scrapy.Spider):
     name = "ecommerce"
@@ -22,7 +20,7 @@ class EcommerceSpider(scrapy.Spider):
     IMG_SELECTORS = ["img::attr(src)", "img::attr(data-src)"]
 
     def __init__(self, domain=None, start_path="", pages=1, use_playwright=True,
-                 probe=False, *args, **kwargs):
+                 probe=False, use_anticaptcha=False, *args, **kwargs):
         super().__init__(*args, **kwargs)
         if not domain:
             raise ValueError("нужен --domain")
@@ -33,27 +31,29 @@ class EcommerceSpider(scrapy.Spider):
         self.pages = max(1, int(pages))
         self.use_playwright = str(use_playwright).lower() in ("1", "true", "yes")
         self.probe = str(probe).lower() in ("1", "true", "yes")
+        
+        # НОВАЯ СТРОКА: приём и нормализация флага
+        self.use_anticaptcha = str(use_anticaptcha).lower() in ("1", "true", "yes")
+        
         self.count = 0
 
         self.logger.info(f"Домен: {domain} | путь: {self.base_path or '/'} | "
-                         f"playwright={self.use_playwright}")
+                         f"playwright={self.use_playwright} | anti-captcha={self.use_anticaptcha}")
+                         
+        if self.use_anticaptcha:
+            self.logger.warning("⚠️ Режим Anti-Captcha активирован. Убедитесь, что API-ключи настроены в middlewares.py")
 
-    # ---------- URL ----------
     def _urls(self):
-        base = f"https://{self.domain}/{self.base_path}" if self.base_path \
-            else f"https://{self.domain}/"
+        base = f"https://{self.domain}/{self.base_path}" if self.base_path else f"https://{self.domain}/"
         if self.pages == 1:
             return [base]
         sep = "&" if "?" in base else "?"
         return [f"{base}{sep}page={n}" for n in range(1, self.pages + 1)]
 
     def _request(self, url):
-        return scrapy.Request(
-            url,
-            callback=self.parse,
-            errback=self.errback,
-            dont_filter=True,
-            meta={
+        meta = {}
+        if self.use_playwright:
+            meta.update({
                 "playwright": True,
                 "playwright_page_methods": [
                     PageMethod("wait_for_selector", ", ".join(self.CARD_SELECTORS),
@@ -61,22 +61,26 @@ class EcommerceSpider(scrapy.Spider):
                     PageMethod("evaluate", "window.scrollTo(0, document.body.scrollHeight)"),
                     PageMethod("wait_for_timeout", 1500),
                 ],
-            },
+            })
+        
+        return scrapy.Request(
+            url,
+            callback=self.parse,
+            errback=self.errback,
+            dont_filter=True,
+            meta=meta,
         )
 
-    # ---------- Scrapy 2.13+ ----------
     async def start(self):
         for url in self._urls():
             self.logger.info(f"запрос: {url}")
             yield self._request(url)
 
-    # ---------- fallback для старых версий ----------
     def start_requests(self):
         for url in self._urls():
             self.logger.info(f"запрос: {url}")
             yield self._request(url)
 
-    # ---------- хелперы ----------
     def _text(self, node, selectors):
         for sel in selectors:
             parts = node.css(sel).getall()
@@ -94,7 +98,6 @@ class EcommerceSpider(scrapy.Spider):
 
     @staticmethod
     def _price(text):
-        """'1 234,56 ₽' → 1234.56 ; '$1,139.54' → 1139.54"""
         if not text:
             return None
         t = text.replace("\xa0", "").replace(" ", "").replace("\u2009", "")
@@ -112,15 +115,50 @@ class EcommerceSpider(scrapy.Spider):
         m = re.search(r"\d+", text.replace(" ", ""))
         return int(m.group()) if m else None
 
-    # ---------- парсинг ----------
-    def parse(self, response):          # обычный sync — page больше нет
+    def parse(self, response):
+        if self.probe:
+            with open("debug_ecom.html", "w", encoding="utf-8") as f:
+                f.write(response.text)
+            self.logger.info("💾 HTML сохранён в debug_ecom.html")
+
         cards = []
         for sel in self.CARD_SELECTORS:
             cards = response.css(sel)
             if cards:
                 break
-        for c in cards:
-            yield {...}
+        
+        if not cards:
+            self.logger.warning(f"Не найдено карточек по селекторам на {response.url}")
+            return
 
-    def errback(self, failure):         # синхронный, к page не обращаемся
+        for c in cards:
+            title = self._text(c, self.TITLE_TEXT) or self._attr(c, self.TITLE_ATTR)
+            url = self._attr(c, self.URL_SELECTORS)
+            price_text = self._text(c, self.PRICE_SELECTORS)
+            price = self._price(price_text)
+            rating = self._attr(c, self.RATING_ATTR)
+            reviews_text = self._text(c, self.REVIEWS_SELECTORS)
+            reviews_count = self._int(reviews_text)
+            image_url = self._attr(c, self.IMG_SELECTORS)
+            description = self._text(c, self.DESC_SELECTORS)
+
+            if url:
+                url = response.urljoin(url)
+            if image_url:
+                image_url = response.urljoin(image_url)
+
+            yield {
+                "title": title,
+                "url": url,
+                "price": price,
+                "rating": rating,
+                "reviews_count": reviews_count,
+                "image_url": image_url,
+                "description": description[:400] if description else None,
+                "category": self.base_path or "/",
+                "source": self.domain,
+            }
+            self.count += 1
+
+    def errback(self, failure):
         self.logger.error(f"ошибка {failure.request.url}: {failure.value}")

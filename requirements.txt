@@ -29,8 +29,18 @@ ftfy
 itemadapter
 
 scikit-learn
-gensim
 matplotlib
 seaborn
 nltk
 sentence-transformers
+scipy
+
+apache-airflow
+pymorphy3
+numpy
+pandera
+python-json-logger
+pytest
+pyyaml
+
+

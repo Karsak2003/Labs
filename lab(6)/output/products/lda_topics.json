@@ -1,0 +1,85 @@
+{
+  "coherence": 0.6676257688084319,
+  "topics": [
+    {
+      "topic_id": 0,
+      "words": [
+        "shadow",
+        "guide",
+        "free",
+        "love",
+        "world",
+        "cookbook",
+        "small",
+        "murder",
+        "hero",
+        "step"
+      ],
+      "top_words_str": "shadow, guide, free, love, world, cookbook, small, murder, hero, step"
+    },
+    {
+      "topic_id": 1,
+      "words": [
+        "life",
+        "war",
+        "story",
+        "american",
+        "woman",
+        "shakespeare",
+        "history",
+        "black",
+        "call",
+        "william"
+      ],
+      "top_words_str": "life, war, story, american, woman, shakespeare, history, black, call, william"
+    },
+    {
+      "topic_id": 2,
+      "words": [
+        "modern",
+        "art",
+        "hate",
+        "fairyland",
+        "outcast",
+        "vol",
+        "life",
+        "dark",
+        "genius",
+        "love"
+      ],
+      "top_words_str": "modern, art, hate, fairyland, outcast, vol, life, dark, genius, love"
+    },
+    {
+      "topic_id": 3,
+      "words": [
+        "secret",
+        "vol",
+        "peculiar",
+        "child",
+        "miss",
+        "peregrine",
+        "love",
+        "throne",
+        "glass",
+        "omnibus"
+      ],
+      "top_words_str": "secret, vol, peculiar, child, miss, peregrine, love, throne, glass, omnibus"
+    },
+    {
+      "topic_id": 4,
+      "words": [
+        "volume",
+        "lumberjanes",
+        "saga",
+        "court",
+        "first",
+        "edition",
+        "vol",
+        "collection",
+        "pose",
+        "forever"
+      ],
+      "top_words_str": "volume, lumberjanes, saga, court, first, edition, vol, collection, pose, forever"
+    }
+  ]
+}

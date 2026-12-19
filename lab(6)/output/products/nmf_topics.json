@@ -1,0 +1,85 @@
+{
+  "coherence": 0.0,
+  "topics": [
+    {
+      "topic_id": 0,
+      "words": [
+        "peregrine",
+        "child",
+        "peculiar",
+        "miss",
+        "city",
+        "soul",
+        "hollow",
+        "library",
+        "home",
+        "nameless"
+      ],
+      "top_words_str": "peregrine, child, peculiar, miss, city, soul, hollow, library, home, nameless"
+    },
+    {
+      "topic_id": 1,
+      "words": [
+        "saga",
+        "volume",
+        "edition",
+        "collected",
+        "hero",
+        "danganronpa",
+        "omnibus",
+        "shadow",
+        "death",
+        "codename"
+      ],
+      "top_words_str": "saga, volume, edition, collected, hero, danganronpa, omnibus, shadow, death, codename"
+    },
+    {
+      "topic_id": 2,
+      "words": [
+        "lumberjanes",
+        "vol",
+        "max",
+        "friendship",
+        "plan",
+        "terrible",
+        "beware",
+        "kitten",
+        "holy",
+        "day"
+      ],
+      "top_words_str": "lumberjanes, vol, max, friendship, plan, terrible, beware, kitten, holy, day"
+    },
+    {
+      "topic_id": 3,
+      "words": [
+        "love",
+        "redeeming",
+        "spiritual",
+        "power",
+        "family",
+        "country",
+        "lake",
+        "habit",
+        "freeman",
+        "charlie"
+      ],
+      "top_words_str": "love, redeeming, spiritual, power, family, country, lake, habit, freeman, charlie"
+    },
+    {
+      "topic_id": 4,
+      "words": [
+        "art",
+        "war",
+        "history",
+        "forger",
+        "life",
+        "natural",
+        "organizing",
+        "tidying",
+        "fine",
+        "pretending"
+      ],
+      "top_words_str": "art, war, history, forger, life, natural, organizing, tidying, fine, pretending"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+services:
+  airflow:
+    build: .
+    container_name: lab9_airflow
+    ports:
+      - "8080:8080"
+    environment:
+      # ИСПРАВЛЕНО: SequentialExecutor совместим с SQLite
+      AIRFLOW__CORE__EXECUTOR: SequentialExecutor
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////opt/airflow/data/airflow.db
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "false"
+      AIRFLOW__WEBSERVER__SECRET_KEY: "dev-secret-key-change-me"
+      AIRFLOW__WEBSERVER__WORKERS: "2"
+      PYTHONPATH: /opt/airflow
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./pipeline:/opt/airflow/pipeline
+      - ./config.yaml:/opt/airflow/config.yaml
+      - ./data:/opt/airflow/data
+    command: >
+      bash -c "airflow db migrate &&
+      (airflow users create --username admin --password admin
+      --firstname Admin --lastname User --role Admin
+      --email admin@example.com || true) &&
+      airflow scheduler -D &&
+      airflow webserver"
+    restart: unless-stopped

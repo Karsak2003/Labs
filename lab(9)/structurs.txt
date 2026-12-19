@@ -1,0 +1,28 @@
+lab(9)/
+├── docker-compose.yml
+├── Dockerfile
+├── requirements.txt
+├── .env.example
+├── .dockerignore
+├── config.yaml
+├── README.md
+├── REPORT.md
+├── dags/
+│   └── daily_pipeline.py
+├── pipeline/
+│   ├── __init__.py
+│   ├── collect.py       # сбор новостей с Habr
+│   ├── clean.py         # очистка (ftfy, нормализация)
+│   ├── enrich.py        # обогащение (лемматизация, темы)
+│   ├── load.py          # загрузка в SQLite с upsert
+│   ├── report.py        # генерация отчёта
+│   ├── schemas.py       # контракты данных (pandera)
+│   ├── io.py            # утилиты чтения/записи
+│   └── alerts.py        # алерты
+├── tests/
+│   ├── test_clean.py
+│   └── test_schemas.py
+└── data/
+    ├── raw/             # сырые данные (не трогаем)
+    ├── staging/         # очищенные
+    └── mart/            # витрины

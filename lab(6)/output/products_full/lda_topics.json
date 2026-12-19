@@ -1,0 +1,85 @@
+{
+  "coherence": 0.6398083619088017,
+  "topics": [
+    {
+      "topic_id": 0,
+      "words": [
+        "modern",
+        "world",
+        "love",
+        "find",
+        "tsubasa",
+        "day",
+        "chronicle",
+        "giant",
+        "time",
+        "genius"
+      ],
+      "top_words_str": "modern, world, love, find, tsubasa, day, chronicle, giant, time, genius"
+    },
+    {
+      "topic_id": 1,
+      "words": [
+        "life",
+        "shadow",
+        "art",
+        "vol",
+        "city",
+        "poem",
+        "story",
+        "little",
+        "love",
+        "secret"
+      ],
+      "top_words_str": "life, shadow, art, vol, city, poem, story, little, love, secret"
+    },
+    {
+      "topic_id": 2,
+      "words": [
+        "lumberjanes",
+        "peculiar",
+        "child",
+        "miss",
+        "peregrine",
+        "step",
+        "collection",
+        "vol",
+        "woman",
+        "guide"
+      ],
+      "top_words_str": "lumberjanes, peculiar, child, miss, peregrine, step, collection, vol, woman, guide"
+    },
+    {
+      "topic_id": 3,
+      "words": [
+        "murder",
+        "shakespeare",
+        "small",
+        "secret",
+        "free",
+        "guide",
+        "war",
+        "omnibus",
+        "court",
+        "story"
+      ],
+      "top_words_str": "murder, shakespeare, small, secret, free, guide, war, omnibus, court, story"
+    },
+    {
+      "topic_id": 4,
+      "words": [
+        "volume",
+        "saga",
+        "edition",
+        "spiritual",
+        "world",
+        "throne",
+        "glass",
+        "collect",
+        "new",
+        "first"
+      ],
+      "top_words_str": "volume, saga, edition, spiritual, world, throne, glass, collect, new, first"
+    }
+  ]
+}

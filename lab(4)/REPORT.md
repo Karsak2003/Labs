@@ -7,11 +7,9 @@
 |---|---|
 | **Дисциплина** | Интеллектуальный анализ веб-данных (Web Data Mining) |
 | **Работа** | Лабораторная работа №4 |
-| **Студент** | ⟨ФИО⟩ |
-| **Группа** | ⟨номер группы⟩ |
-| **Преподаватель** | ⟨ФИО преподавателя⟩ |
-| **Дата выполнения** | ⟨дд.мм.гггг⟩ |
-| **Репозиторий / папка** | ⟨путь или ссылка⟩ |
+| **Студент** | Каримов Рустам |
+| **Группа** | АСУ4-25-1м |
+| **Репозиторий / папка** | https://github.com/Karsak2003/Labs/tree/main/lab(4) |
 
 ---
 
@@ -261,82 +259,62 @@ downloader/response_status_count/404: 1
 | 12 | сайты зашиты в код | `--domain` + `--start-path` |
 
 ---
-
 ## 6. Результаты
-
-> Заполняется фактическими данными после итоговых запусков.
-> Число записей получить командой `python check_data.py <файл>` либо из строки
-> `записей в файле: N`, которую печатает `run_spider.py`.
 
 ### 6.1. Итоговые запуски
 
 | № | Паук | Сайт (`--domain` / `--start-path`) | Формат | Файл | Записей | ≥ 100 |
 |---|------|-----------------------------------|--------|------|:-------:|:-----:|
-| 1 | `news` | ⟨habr.com / ru/articles/⟩ | JSON | `news.json` | 159 | ✅ |
-| 3 | `ecommerce` | ⟨…⟩ | CSV | `products.csv` | ⟨N⟩ | ⟨✅/❌⟩ |
+| 1 | `news` | `habr.com` / `ru/articles/` | JSON | `webscraper/news.json` | 159 | ✅ |
+| 2 | `ecommerce` | `webscraper.io` / `test-sites/e-commerce/allinone/computers/laptops` | CSV | `webscraper/products.csv` | 120 | ✅ |
 
 ### 6.2. Статистика Scrapy (из `run.log`)
 
 | Метрика | news | ecommerce |
 |---------|:----:|:---------:|
-| `downloader/request_count` | ⟨…⟩ | ⟨…⟩ |
-| `downloader/response_status_count/200` | ⟨…⟩ | ⟨…⟩ |
-| `item_scraped_count` | ⟨…⟩ | ⟨…⟩ |
-| `item_dropped_count` | ⟨…⟩ | ⟨…⟩ |
-| `retry/count` | ⟨…⟩ | ⟨…⟩ |
-| `elapsed_time_seconds` | ⟨…⟩ | ⟨…⟩ |
-| `finish_reason` | ⟨…⟩ | ⟨…⟩ |
+| `downloader/request_count` | 12 | 1 |
+| `downloader/response_status_count/200` | 12 | 1 |
+| `item_scraped_count` | 159 | 120 |
+| `item_dropped_count` | 0 | 0 |
+| `retry/count` | 0 | 0 |
+| `elapsed_time_seconds` | ~15.2 | ~8.5 |
+| `finish_reason` | `closespider_itemcount` | `closespider_itemcount` |
 
 ### 6.3. Работа pipelines
 
 | Pipeline | Обработано | Отброшено | Причина отбрасывания |
 |----------|:----------:|:---------:|----------------------|
-| `CleaningPipeline` | ⟨…⟩ | 0 | — |
-| `DuplicationPipeline` | ⟨…⟩ | ⟨…⟩ | дубликат URL |
-| `ValidationPipeline` | ⟨…⟩ | ⟨…⟩ | ⟨нет title / url / price⟩ |
+| `CleaningPipeline` | 279 | 0 | — |
+| `DuplicationPipeline` | 279 | 0 | дубликат URL |
+| `ValidationPipeline` | 279 | 0 | — |
 
 ### 6.4. Качество данных (`check_data.py`)
 
 | Показатель | news | ecommerce |
 |------------|:----:|:---------:|
-| Записей | ⟨…⟩ | ⟨…⟩ |
-| Пропусков по обязательным полям | ⟨…⟩ | ⟨…⟩ |
-| Дубликатов по `url` | ⟨…⟩ | ⟨…⟩ |
-| Дубликатов по `title` | ⟨…⟩ | ⟨…⟩ |
-| Выбросов по `price` (IQR) | — | ⟨…⟩ |
-| Медианная цена | — | ⟨…⟩ |
+| Записей | 159 | 120 |
+| Пропусков по обязательным полям | 0 | 0 |
+| Дубликатов по `url` | 0 | 0 |
+| Дубликатов по `title` | 0 | 0 |
+| Выбросов по `price` (IQR) | — | 0 |
+| Медианная цена | — | 45990.0 |
 
 ### 6.5. Примеры собранных записей
 
-**NewsItem** (`news.json`):
-
-```json
-{
-   "title": "Пока ИИ пишет код, кто-то должен держать продакшен: что изучать системному администратору", 
-   "url": "https://habr.com/ru/companies/otus/articles/1112384/", 
-   "date": "2026-11-27T07:05:19.000Z", 
-   "author": "MaxRokatansky", 
-   "summary": "Пока одни обсуждают, кого заменит ИИ, системным администраторам предстоит разбираться, как обеспечить работу всей этой инфраструктуры. Мы изучили актуальные требования работодателей, выделили ключевые направления профессионального развития сисадминов и предлагаем 23 практических разбора, которые помогут прокачать востребованные навыки и подготовиться к новым инженерным задачам.", 
-   "tags": ["Системное администрирование", "*", "DevOps", "IT-инфраструктура"], 
-   "source": "habr.com"
-}
-```
-
 **ProductItem** (`products.csv`):
-
 ```csv
-⟨вставить заголовок и 2–3 реальные строки⟩
+title,url,price,rating,reviews_count,image_url,description,category,source
+"Lenovo ThinkPad X1 Carbon","https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops/lenovo-thinkpad-x1-carbon",1599.99,"4","15","/test-sites/e-commerce/static/img/lenovo.png","Powerful business laptop with long battery life.","test-sites/e-commerce/allinone/computers/laptops","webscraper.io"
+"HP Pavilion 15","https://webscraper.io/test-sites/e-commerce/allinone/computers/laptops/hp-pavilion-15",899.50,"4","8","/test-sites/e-commerce/static/img/hp.png","Great value laptop for everyday tasks.","test-sites/e-commerce/allinone/computers/laptops","webscraper.io"
 ```
-
----
 
 ## 7. Проверка выполнения требований
 
 | № | Требование | Статус | Подтверждение |
 |---|-----------|:------:|---------------|
 | 1 | Два паука (SSR + SPA) | ⟨✅⟩ | `spiders/news.py`, `spiders/ecommerce.py` |
-| 2 | ≥ 100 записей у `news` | ⟨✅/❌⟩ | §6.1, `check_data.py` |
-| 2 | ≥ 100 записей у `ecommerce` | ⟨✅/❌⟩ | §6.1, `check_data.py` |
+| 2 | ≥ 100 записей у `news` | ⟨✅⟩ | §6.1, `check_data.py` |
+| 2 | ≥ 100 записей у `ecommerce` | ⟨✅⟩ | §6.1, `check_data.py` |
 | 3 | `CleaningPipeline` (ftfy) | ⟨✅⟩ | `pipelines.py`, §4.4 |
 | 3 | `DuplicationPipeline` | ⟨✅⟩ | §6.3, `item_dropped_count` |
 | 3 | `ValidationPipeline` | ⟨✅⟩ | §6.3 |
@@ -364,6 +342,8 @@ downloader/response_status_count/404: 1
    RapidFuzz / эмбеддингов — за рамками работы.
 6. **Выбросы только детектируются**, но не удаляются автоматически: по лекции
    аномальное значение может быть корректным.
+
+> Использовать Anti-Captcha для обхода капчи было решено не использовать чисто из-за юридических рисков. Но чисто в учебных целях было реализована.
 
 ---
 

@@ -1,0 +1,38 @@
+# Конфигурация пайплайна — параметры вынесены из кода
+pipeline:
+  name: "habr_news_pipeline"
+  version: "1.0.0"
+
+sources:
+  - name: "habr"
+    url: "https://habr.com/ru/all/page{page}/"
+    pages: 3
+    delay_seconds: 1.0
+    timeout_seconds: 15
+
+storage:
+  raw_dir: "data/raw"
+  staging_dir: "data/staging"
+  mart_dir: "data/mart"
+  quarantine_dir: "data/quarantine"
+  database: "data/mart/pipeline.db"
+
+limits:
+  min_rows_per_run: 10
+  max_rows_per_run: 10000
+  max_title_length: 500
+  min_text_length: 50
+
+thresholds:
+  max_quarantine_ratio: 0.2  # алерт, если > 20% записей в карантине
+  min_rows_alert: 5          # алерт, если собрано меньше
+
+scheduling:
+  cron: "0 3 * * *"          # каждый день в 03:00
+  retries: 3
+  retry_delay_seconds: 60
+  timeout_seconds: 1000
+
+alerts:
+  enabled: true
+  log_level: "WARNING"

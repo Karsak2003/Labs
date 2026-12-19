@@ -1,0 +1,35 @@
+// Граф металлургических веб-ресурсов
+digraph MetallurgyGraph {
+	fontsize=16 label="Граф металлургических веб-ресурсов
+Связи по общим ключевым терминам" labelloc=t rankdir=LR
+	node [fillcolor=lightblue shape=box style=filled]
+	edge [color=gray60]
+	"metalinfo.ru" [label="metalinfo.ru" URL="https://www.metalinfo.ru/" tooltip="https://www.metalinfo.ru/
+Терминов: 100"]
+	"nlmk.com" [label="nlmk.com" URL="https://www.nlmk.com/" tooltip="https://www.nlmk.com/
+Терминов: 97"]
+	"severstal.com" [label="severstal.com" URL="https://www.severstal.com/" tooltip="https://www.severstal.com/
+Терминов: 100"]
+	"mmk.ru" [label="mmk.ru" URL="https://www.mmk.ru/" tooltip="https://www.mmk.ru/
+Терминов: 20"]
+	"metall.ru" [label="metall.ru" URL="https://www.metall.ru/" tooltip="https://www.metall.ru/
+Терминов: 95"]
+	"metallurg.ru" [label="metallurg.ru" URL="https://www.metallurg.ru/" tooltip="https://www.metallurg.ru/
+Терминов: 100"]
+	"uralmet.ru" [label="uralmet.ru" URL="https://www.uralmet.ru/" tooltip="https://www.uralmet.ru/
+Терминов: 100"]
+	"metaldaily.ru" [label="metaldaily.ru" URL="https://www.metaldaily.ru/" tooltip="https://www.metaldaily.ru/
+Терминов: 100"]
+	"minpromtorg.gov.ru" [label="minpromtorg.gov.ru" URL="https://www.minpromtorg.gov.ru/" tooltip="https://www.minpromtorg.gov.ru/
+Терминов: 48"]
+	"metalinfo.ru" -> "nlmk.com" [label=7 penwidth=3.1 tooltip="агентство, москва, опыт, площадка, подход, работа, сеть"]
+	"metalinfo.ru" -> "severstal.com" [label=8 penwidth=3.4 tooltip="агентство, выпуск, металлургия, площадка, работа, северсталь, труба, центр"]
+	"metalinfo.ru" -> "metall.ru" [label=7 penwidth=3.1 tooltip="автомобиль, завод, заказ, металл, металлоконструкция, прокат, строительство"]
+	"metalinfo.ru" -> "uralmet.ru" [label=8 penwidth=3.4 tooltip="доставка, заказ, лист, москва, поставка, прокат, строительство, труба"]
+	"metalinfo.ru" -> "metaldaily.ru" [label=11 penwidth=4.3 tooltip="выпуск, декабрь, завод, изделие, итог, китай, металл, металлургия, ноябрь, разработка"]
+	"nlmk.com" -> "severstal.com" [label=10 penwidth=4.0 tooltip="агентство, будущий поколение, площадка, поиск, поколение, политика, право, продукт, работа, раскрытие"]
+	"nlmk.com" -> "metall.ru" [label=7 penwidth=3.1 tooltip="использование, ответственность, поколение, применение, сервис, спецификация, сырьё"]
+	"nlmk.com" -> "metallurg.ru" [label=5 penwidth=2.5 tooltip="время, интернет, сайт, сеть, сеть интернет"]
+	"severstal.com" -> "metaldaily.ru" [label=5 penwidth=2.5 tooltip="адрес, выпуск, металлургия, начало, ремонт"]
+	"metall.ru" -> "uralmet.ru" [label=10 penwidth=4.0 tooltip="заказ, надёжность, партнёр, прокат, профнастил, сертификат, сортовый прокат, сотрудничество, строительство, услуга"]
+}

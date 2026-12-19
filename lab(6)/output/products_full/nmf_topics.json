@@ -1,0 +1,85 @@
+{
+  "coherence": 0.0,
+  "topics": [
+    {
+      "topic_id": 0,
+      "words": [
+        "miss",
+        "peregrine",
+        "child",
+        "peculiar",
+        "city",
+        "hollow",
+        "souls",
+        "library",
+        "home",
+        "nameless"
+      ],
+      "top_words_str": "miss, peregrine, child, peculiar, city, hollow, souls, library, home, nameless"
+    },
+    {
+      "topic_id": 1,
+      "words": [
+        "saga",
+        "volume",
+        "edition",
+        "collect",
+        "hero",
+        "danganronpa",
+        "omnibus",
+        "shadow",
+        "death",
+        "conclave"
+      ],
+      "top_words_str": "saga, volume, edition, collect, hero, danganronpa, omnibus, shadow, death, conclave"
+    },
+    {
+      "topic_id": 2,
+      "words": [
+        "love",
+        "redeem",
+        "lake",
+        "spiritual",
+        "power",
+        "family",
+        "haven",
+        "country",
+        "time",
+        "freeman"
+      ],
+      "top_words_str": "love, redeem, lake, spiritual, power, family, haven, country, time, freeman"
+    },
+    {
+      "topic_id": 3,
+      "words": [
+        "lumberjanes",
+        "vol",
+        "max",
+        "friendship",
+        "terrible",
+        "plan",
+        "holy",
+        "kitten",
+        "beware",
+        "day"
+      ],
+      "top_words_str": "lumberjanes, vol, max, friendship, terrible, plan, holy, kitten, beware, day"
+    },
+    {
+      "topic_id": 4,
+      "words": [
+        "art",
+        "war",
+        "history",
+        "life",
+        "forger",
+        "natural",
+        "tidy",
+        "organize",
+        "shakespeare",
+        "change"
+      ],
+      "top_words_str": "art, war, history, life, forger, natural, tidy, organize, shakespeare, change"
+    }
+  ]
+}
